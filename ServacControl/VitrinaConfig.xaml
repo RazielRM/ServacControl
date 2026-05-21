@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ServacControl.VitrinaConfig"
+             BackgroundColor="{StaticResource Gray100}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource HeaderBackground}"
+                StrokeShape="RoundRectangle 0,0,10,10"
+                Stroke="{StaticResource HeaderBorderColor}"
+                StrokeThickness="1"
+                Padding="20,25"
+                Margin="-5,-5,-5,0">
+
+            <Border.Shadow>
+                <Shadow Brush="Gray" Offset="0,5" Radius="10" Opacity="0.1"/>
+            </Border.Shadow>
+
+            <StackLayout Orientation="Horizontal" Spacing="15" VerticalOptions="Center">
+                <Label Text="🖥️" FontSize="40" VerticalOptions="Center"/>
+                <VerticalStackLayout>
+                    <Label Text="Configuración del Equipo"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource DarkTextColor}"/>
+                    <Label Text="Ajustes de claves, tiempos y parámetros operativos."
+                           FontSize="14"
+                           TextColor="{StaticResource LightTextColor}"/>
+                </VerticalStackLayout>
+            </StackLayout>
+        </Border>
+
+        <!-- CONTENIDO -->
+        <ScrollView Grid.Row="1"
+                    Padding="20"
+                    Margin="0,0,0,90">
+
+            <VerticalStackLayout Spacing="25">
+
+                <!-- CLAVES Y PARÁMETROS -->
+                <Frame Style="{StaticResource FormFrameStyle}">
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label Text="🔐 Claves y Parámetros Operativos"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryColor}"/>
+
+                        <BoxView HeightRequest="1"
+                                 Color="{StaticResource HeaderBorderColor}"/>
+
+                        <Label Text="Clave Maestra (CM)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryCM"
+                                   Placeholder="Clave única para comandos principales"/>
+                        </Border>
+
+                        <Label Text="Clave de Amago (CA)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryCA"
+                                   Placeholder="Clave para simulación de alarma"/>
+                        </Border>
+
+                        <Label Text="Clave Mercadeo Apertura (CMDOA)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryCMDOA"
+                                   Placeholder="Clave para control de apertura de mercadeo"/>
+                        </Border>
+
+                        <Label Text="Clave Mercadeo Cierre (CMDOC)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryCMDOC"
+                                   Placeholder="Clave para control de cierre de mercadeo"/>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- TIEMPOS Y ZONA HORARIA -->
+                <Frame Style="{StaticResource FormFrameStyle}">
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label Text="⏱️ Tiempos y Zona Horaria"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryColor}"/>
+
+                        <BoxView HeightRequest="1"
+                                 Color="{StaticResource HeaderBorderColor}"/>
+
+                        <Label Text="Tiempo de Retardo (TR - Segundos)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryTR"
+                                   Keyboard="Numeric"
+                                   Placeholder="Tiempo antes de alarma (Ej: 30)"/>
+                        </Border>
+
+                        <Label Text="Tiempo de Apertura (TA - Segundos)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryTiempoApertura"
+                                   Keyboard="Numeric"
+                                   Placeholder="Ej: 2"/>
+                        </Border>
+
+                        <Label Text="Tiempo de Puerta Abierta (TPA - Segundos)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryTiempoPuertaAbierta"
+                                   Keyboard="Numeric"
+                                   Placeholder="Ej: 10"/>
+                        </Border>
+
+                        <BoxView HeightRequest="1"
+                                 Color="{StaticResource HeaderBorderColor}"
+                                 Margin="0,10"/>
+
+                        <Label Text="Zona Horaria (ZH)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryZH"
+                                   Keyboard="Text"
+                                   MaxLength="3"
+                                   Placeholder="Ej: -6"/>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- HORARIOS -->
+                <Frame Style="{StaticResource FormFrameStyle}">
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label Text="🗓️ Horarios (Cortinas y Mercadeo)"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryColor}"/>
+
+                        <BoxView HeightRequest="1"
+                                 Color="{StaticResource HeaderBorderColor}"/>
+
+                        <Label Text="Cortina de Tiempo Final (CTF)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryCTF"
+                                   Keyboard="Text"
+                                   MaxLength="5"
+                                   Placeholder="23:59"/>
+                        </Border>
+
+                        <Label Text="Cortina de Tiempo Inicial (CTI)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryCTI"
+                                   Keyboard="Text"
+                                   MaxLength="5"
+                                   Placeholder="00:00"/>
+                        </Border>
+
+                        <BoxView HeightRequest="1"
+                                 Color="{StaticResource HeaderBorderColor}"
+                                 Margin="0,10"/>
+
+                        <Label Text="Horario de Mercadeo Matutino" FontAttributes="Bold"/>
+
+                        <Label Text="Inicio Mercadeo Apertura (MAI)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryMercadeoInicioManana"
+                                   Keyboard="Text"
+                                   MaxLength="5"
+                                   Placeholder="08:00"/>
+                        </Border>
+
+                        <Label Text="Cierre Mercadeo Apertura (MAF)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryMercadeoCierreManana"
+                                   Keyboard="Text"
+                                   MaxLength="5"
+                                   Placeholder="12:00"/>
+                        </Border>
+
+                        <BoxView HeightRequest="1"
+                                 Color="{StaticResource HeaderBorderColor}"
+                                 Margin="0,10"/>
+
+                        <Label Text="Horario de Mercadeo Vespertino" FontAttributes="Bold"/>
+
+                        <Label Text="Inicio Mercadeo Cierre (MCI)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryMercadeoInicioNoche"
+                                   Keyboard="Text"
+                                   MaxLength="5"
+                                   Placeholder="18:00"/>
+                        </Border>
+
+                        <Label Text="Cierre Mercadeo Cierre (MCF)" Style="{StaticResource InputLabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryMercadeoCierreNoche"
+                                   Keyboard="Text"
+                                   MaxLength="5"
+                                   Placeholder="22:00"/>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- BOTÓN FIJO -->
+        <Frame Grid.Row="2"
+               BackgroundColor="{StaticResource CardBackground}"
+               BorderColor="{StaticResource Gray200}"
+               Padding="20"
+               CornerRadius="0"
+               HasShadow="True">
+
+            <Button Text="Guardar Configuración de Equipo"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    HeightRequest="55"
+                    CornerRadius="8"
+                    Clicked="BtnGuardarEquipo_Clicked"/>
+        </Frame>
+
+    </Grid>
+</ContentPage>

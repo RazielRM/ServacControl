@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ServacControl.MenuPrincipal"
+             BackgroundColor="{StaticResource Gray100}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ================= HEADER ================= -->
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource HeaderBackground}"
+                StrokeShape="RoundRectangle 0,0,20,20"
+                StrokeThickness="0"
+                Padding="20,30,20,20">
+
+            <Border.Shadow>
+                <Shadow Brush="Gray"
+                        Offset="0,6"
+                        Radius="12"
+                        Opacity="0.15"/>
+            </Border.Shadow>
+
+            <HorizontalStackLayout Spacing="20"
+                                   HorizontalOptions="Fill">
+
+                <Image Source="servac.jpg"
+                       WidthRequest="80"
+                       Aspect="AspectFit"
+                       VerticalOptions="Center"/>
+
+                <VerticalStackLayout Spacing="5"
+                                     VerticalOptions="Center">
+
+                    <Label Text="Menú Principal"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource DarkTextColor}"/>
+
+                    <Label Text="Selecciona un equipo para configurar."
+                           FontSize="14"
+                           TextColor="{StaticResource LightTextColor}"/>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- ================= CONTENIDO ================= -->
+        <ScrollView Grid.Row="1">
+            <Grid Padding="20"
+                  RowSpacing="30">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- ===== VITRINA ISLA ===== -->
+                <VerticalStackLayout Grid.Row="0"
+                                     Style="{StaticResource MenuItemContainerStyle}"
+                                     Spacing="10">
+
+                    <Label Text="Vitrina Isla Joyeria"
+                           Style="{StaticResource MenuItemTitleStyle}"/>
+
+                    <Label Text="Configuración de tiempos de retardo y parámetros"
+                           FontSize="14"
+                           TextColor="{StaticResource LightTextColor}"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Border Style="{StaticResource CircularImageButtonStyle}"
+                            HorizontalOptions="Center">
+
+                        <Image Source="isla.png"
+                               WidthRequest="100"
+                               HeightRequest="100"
+                               Aspect="AspectFit">
+
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    CommandParameter="VitrinaIsla"
+                                    Tapped="OnImageTapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ===== VITRINA ===== -->
+                <VerticalStackLayout Grid.Row="1"
+                                     Style="{StaticResource MenuItemContainerStyle}"
+                                     Spacing="10">
+
+                    <Label Text="Vitrina Joyería"
+                           Style="{StaticResource MenuItemTitleStyle}"/>
+
+                    <Label Text="Configuración de tiempos de retardo y parámetros."
+                           FontSize="14"
+                           TextColor="{StaticResource LightTextColor}"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Border Style="{StaticResource CircularImageButtonStyle}"
+                            HorizontalOptions="Center">
+
+                        <Image Source="vitrina.png"
+                               WidthRequest="100"
+                               HeightRequest="100"
+                               Aspect="AspectFit">
+
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    CommandParameter="Vitrinas"
+                                    Tapped="OnImageTapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ===== CAJA FUERTE ===== -->
+                <VerticalStackLayout Grid.Row="2"
+                                     Style="{StaticResource MenuItemContainerStyle}"
+                                     Spacing="10">
+
+                    <Label Text="Caja Fuerte"
+                           Style="{StaticResource MenuItemTitleStyle}"/>
+
+                    <Label Text="Ajuste de tiempos de apertura y puerta abierta."
+                           FontSize="14"
+                           TextColor="{StaticResource LightTextColor}"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Border Style="{StaticResource CircularImageButtonStyle}"
+                            HorizontalOptions="Center">
+
+                        <Image Source="caja.png"
+                               WidthRequest="100"
+                               HeightRequest="100"
+                               Aspect="AspectFit">
+
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    CommandParameter="CajaFuerte"
+                                    Tapped="OnImageTapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </Border>
+                </VerticalStackLayout>
+
+            </Grid>
+        </ScrollView>
+
+        <!-- ================= FOOTER ================= -->
+        <Border Grid.Row="2"
+                BackgroundColor="{StaticResource HeaderBackground}"
+                Padding="10"
+                StrokeShape="RoundRectangle 20,20,0,0">
+
+            <Label Text="Servac © 2025"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   FontSize="12"
+                   TextColor="{StaticResource LightTextColor}"/>
+        </Border>
+
+    </Grid>
+</ContentPage>

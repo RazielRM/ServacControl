@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ServacControl.MenuConfig"
+             BackgroundColor="{StaticResource Gray100}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource HeaderBackground}"
+                StrokeShape="RoundRectangle 0,0,20,20"
+                StrokeThickness="0"
+                Padding="20,30,20,15"
+                Margin="-5,-5,-5,0">
+
+            <Border.Shadow>
+                <Shadow Brush="Gray"
+                        Offset="0,6"
+                        Radius="12"
+                        Opacity="0.15"/>
+            </Border.Shadow>
+
+            <StackLayout Orientation="Horizontal"
+                         Spacing="20"
+                         HorizontalOptions="FillAndExpand">
+
+                <Image Source="servac.jpg"
+                       WidthRequest="90"
+                       HeightRequest="60"
+                       Aspect="AspectFit"
+                       VerticalOptions="Center"/>
+
+                <VerticalStackLayout Spacing="5"
+                                     VerticalOptions="Center">
+
+                    <Label Text="Menú de Configuración"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource DarkTextColor}"/>
+
+                    <Label Text="Selecciona una opción para continuar."
+                           FontSize="14"
+                           TextColor="{StaticResource LightTextColor}"/>
+
+                </VerticalStackLayout>
+            </StackLayout>
+        </Border>
+
+        <!-- CONTENIDO -->
+        <ScrollView Grid.Row="1"
+                    Padding="20"
+                    Margin="0,0,0,20">
+
+            <VerticalStackLayout Spacing="25">
+
+                <!-- CARD IP -->
+                <Frame Style="{StaticResource CardFrameStyle}">
+                    <VerticalStackLayout Spacing="15">
+
+                        <HorizontalStackLayout Spacing="10"
+                                               VerticalOptions="Center">
+                            <Label Text="🌐"
+                                   FontSize="25"
+                                   VerticalOptions="Center"/>
+
+                            <Label Text="Configurar Dirección IP"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource DarkTextColor}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <Label Text="Accede y modifica los ajustes de la dirección IP de red de la caja. Esencial para la comunicación por Ethernet."
+                               FontSize="14"
+                               TextColor="{StaticResource LightTextColor}"/>
+
+                        <Button Text="Abrir Configuración de IP"
+                                Clicked="BtnIP_Clicked"
+                                HorizontalOptions="FillAndExpand"/>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- CARD WIFI -->
+                <Frame Style="{StaticResource CardFrameStyle}">
+                    <VerticalStackLayout Spacing="15">
+
+                        <HorizontalStackLayout Spacing="10"
+                                               VerticalOptions="Center">
+                            <Label Text="📶"
+                                   FontSize="25"
+                                   VerticalOptions="Center"/>
+
+                            <Label Text="Configurar WiFi"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource DarkTextColor}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <Label Text="Configura la red WiFi de respaldo. Si la conexión Ethernet falla, la tarjeta podrá conectarse automáticamente a esta red."
+                               FontSize="14"
+                               TextColor="{StaticResource LightTextColor}"/>
+
+                        <Button Text="Abrir Configuración WiFi"
+                                Clicked="BtnWiFi_Clicked"
+                                HorizontalOptions="FillAndExpand"/>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- CARD EQUIPO -->
+                <Frame Style="{StaticResource CardFrameStyle}">
+                    <VerticalStackLayout Spacing="15">
+
+                        <HorizontalStackLayout Spacing="10"
+                                               VerticalOptions="Center">
+                            <Label Text="🗄️"
+                                   FontSize="25"
+                                   VerticalOptions="Center"/>
+
+                            <Label Text="Configurar Parámetros"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource DarkTextColor}"
+                                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <Label Text="Ajusta los parámetros específicos de los tiempos de retardo para caja fuerte."
+                               FontSize="14"
+                               TextColor="{StaticResource LightTextColor}"/>
+
+                        <Button Text="Abrir Configuración del Equipo"
+                                Clicked="BtnEquipo_Clicked"
+                                HorizontalOptions="FillAndExpand"/>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

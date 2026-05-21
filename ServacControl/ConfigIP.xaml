@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ServacControl.ConfigIP"
+             BackgroundColor="{StaticResource Gray100}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ================= HEADER ================= -->
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource HeaderBackground}"
+                StrokeShape="RoundRectangle 0,0,10,10"
+                Stroke="{StaticResource HeaderBorderColor}"
+                StrokeThickness="1"
+                Padding="20,25">
+
+            <Border.Shadow>
+                <Shadow Brush="Gray"
+                        Offset="0,5"
+                        Radius="10"
+                        Opacity="0.1"/>
+            </Border.Shadow>
+
+            <HorizontalStackLayout Spacing="15"
+                                   VerticalOptions="Center">
+
+                <Label Text="&#x1F310;"
+                       FontSize="40"
+                       TextColor="{StaticResource PrimaryColor}"
+                       VerticalOptions="Center"/>
+
+                <VerticalStackLayout Spacing="0"
+                                     VerticalOptions="Center">
+
+                    <Label Text="Configuración de Red"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource DarkTextColor}"/>
+
+                    <Label Text="Gestiona la configuración local y de servidor."
+                           FontSize="14"
+                           TextColor="{StaticResource LightTextColor}"/>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- ================= CONTENIDO ================= -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20"
+                                 Spacing="25">
+
+                <!-- ===== CONFIG LOCAL ===== -->
+                <Frame Style="{StaticResource FormFrameStyle}">
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label Text="🌐 Configuración Local"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource DarkTextColor}"/>
+
+                        <Label Text="IP Local"
+                               Style="{StaticResource InputLabelStyle}"/>
+
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryIPLocal"
+                                   Keyboard="Telephone"
+                                   Placeholder="Ej: 192.168.4.10"/>
+                        </Border>
+
+                        <Label Text="Dirección MAC"
+                               Style="{StaticResource InputLabelStyle}"/>
+
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryMAC"
+                                   IsReadOnly="True"
+                                   Placeholder="Ej: 00-1E-37-D4-CF-26"/>
+                        </Border>
+
+                        <Label Text="Máscara de Subred"
+                               Style="{StaticResource InputLabelStyle}"/>
+
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryMascara"
+                                   Keyboard="Telephone"
+                                   Placeholder="Ej: 255.255.255.0"/>
+                        </Border>
+
+                        <Label Text="Gateway"
+                               Style="{StaticResource InputLabelStyle}"/>
+
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryGateway"
+                                   Keyboard="Telephone"
+                                   Placeholder="Ej: 192.168.4.1"/>
+                        </Border>
+
+                        <Label Text="DNS Primario"
+                               Style="{StaticResource InputLabelStyle}"/>
+
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryDNS"
+                                   Keyboard="Telephone"
+                                   Placeholder="Ej: 8.8.8.8"/>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- ===== CONFIG SERVIDOR ===== -->
+                <Frame Style="{StaticResource FormFrameStyle}">
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label Text="💻 Configuración del Servidor"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource DarkTextColor}"/>
+
+                        <Label Text="IP del Servidor"
+                               Style="{StaticResource InputLabelStyle}"/>
+
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryIPServidor"
+                                   Keyboard="Text"
+                                   Placeholder="Ej: 10.0.0.5"/>
+                        </Border>
+
+                        <Label Text="Puerto del Servidor"
+                               Style="{StaticResource InputLabelStyle}"/>
+
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entryPuerto"
+                                   Keyboard="Numeric"
+                                   Placeholder="Ej: 8080"/>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Espacio inferior para evitar que el botón tape contenido -->
+                <BoxView HeightRequest="20"
+                         Color="Transparent"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ================= FOOTER / BOTÓN ================= -->
+        <Frame Grid.Row="2"
+               BackgroundColor="{StaticResource CardBackground}"
+               Padding="20"
+               BorderColor="{StaticResource Gray200}"
+               HasShadow="True"
+               CornerRadius="0">
+
+            <Button Text="Guardar Configuración"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="55"
+                    Clicked="BtnGuardar_Clicked"/>
+        </Frame>
+
+    </Grid>
+</ContentPage>

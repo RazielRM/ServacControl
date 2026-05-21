@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ServacControl.ConfigWiFi"
+             BackgroundColor="{StaticResource Gray100}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ================= HEADER ================= -->
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource HeaderBackground}"
+                StrokeShape="RoundRectangle 0,0,10,10"
+                Stroke="{StaticResource HeaderBorderColor}"
+                StrokeThickness="1"
+                Padding="20,25">
+
+            <Border.Shadow>
+                <Shadow Brush="Gray"
+                        Offset="0,5"
+                        Radius="10"
+                        Opacity="0.1"/>
+            </Border.Shadow>
+
+            <HorizontalStackLayout Spacing="15"
+                                   VerticalOptions="Center">
+
+                <Label Text="📶"
+                       FontSize="40"
+                       TextColor="{StaticResource PrimaryColor}"
+                       VerticalOptions="Center"/>
+
+                <VerticalStackLayout Spacing="0"
+                                     VerticalOptions="Center">
+
+                    <Label Text="Configuración WiFi"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource DarkTextColor}"/>
+
+                    <Label Text="Red de respaldo cuando Ethernet falle."
+                           FontSize="14"
+                           TextColor="{StaticResource LightTextColor}"/>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- ================= CONTENIDO ================= -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20"
+                                 Spacing="25">
+
+                <!-- ===== CONFIG WIFI ===== -->
+                <Frame Style="{StaticResource FormFrameStyle}">
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label Text="📡 Red WiFi de respaldo"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource DarkTextColor}"/>
+
+                        <Label Text="Nombre de la red WiFi"
+                               Style="{StaticResource InputLabelStyle}"/>
+
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry x:Name="entrySSID"
+                                   Keyboard="Text"
+                                   Placeholder="Ej: MiRedWiFi"/>
+                        </Border>
+
+                        <Label Text="Contraseña WiFi"
+                               Style="{StaticResource InputLabelStyle}"/>
+
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="10">
+
+                            <Border Grid.Column="0"
+                                    Style="{StaticResource EntryBorderStyle}">
+                                <Entry x:Name="entryPassword"
+                                       IsPassword="True"
+                                       Keyboard="Text"
+                                       Placeholder="Contraseña de la red WiFi"/>
+                            </Border>
+
+                            <Button x:Name="btnMostrarPassword"
+                                    Grid.Column="1"
+                                    Text="Mostrar"
+                                    WidthRequest="90"
+                                    HeightRequest="50"
+                                    CornerRadius="8"
+                                    Clicked="BtnMostrarPassword_Clicked"/>
+                        </Grid>
+
+                        <Label x:Name="labelPasswordInfo"
+                               Text="La contraseña se guardará en la tarjeta."
+                               FontSize="12"
+                               TextColor="{StaticResource LightTextColor}"/>
+
+                        <Grid ColumnDefinitions="*,Auto"
+                              Padding="0,10,0,0">
+
+                            <VerticalStackLayout Grid.Column="0"
+                                                 Spacing="2">
+                                <Label Text="Activar respaldo WiFi"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource DarkTextColor}"/>
+
+                                <Label Text="Si Ethernet falla, la tarjeta intentará usar esta red."
+                                       FontSize="13"
+                                       TextColor="{StaticResource LightTextColor}"/>
+                            </VerticalStackLayout>
+
+                            <Switch x:Name="switchWiFiActivo"
+                                    Grid.Column="1"
+                                    VerticalOptions="Center"/>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- ===== INFORMACION ===== -->
+                <Frame Style="{StaticResource FormFrameStyle}">
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label Text="ℹ️ Funcionamiento"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource DarkTextColor}"/>
+
+                        <Label Text="Ethernet seguirá siendo la conexión principal. Esta red WiFi solo se usará como respaldo automático si Ethernet deja de responder."
+                               FontSize="14"
+                               TextColor="{StaticResource LightTextColor}"/>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <BoxView HeightRequest="20"
+                         Color="Transparent"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ================= FOOTER / BOTÓN ================= -->
+        <Frame Grid.Row="2"
+               BackgroundColor="{StaticResource CardBackground}"
+               Padding="20"
+               BorderColor="{StaticResource Gray200}"
+               HasShadow="True"
+               CornerRadius="0">
+
+            <Button Text="Guardar WiFi"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="55"
+                    Clicked="BtnGuardar_Clicked"/>
+        </Frame>
+
+    </Grid>
+</ContentPage>
