@@ -14,4 +14,8 @@ public partial class MenuConfigBoveda : ContentPage
     {
         await Navigation.PushAsync(new BovedaConfig());
     }
+    private async void BtnWiFi_Clicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new ConfigWiFi());
+    }
 }

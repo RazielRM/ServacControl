@@ -83,7 +83,33 @@
                                 HorizontalOptions="FillAndExpand"/>
                     </VerticalStackLayout>
                 </Frame>
+                <!-- CARD WIFI -->
+                <Frame Style="{StaticResource CardFrameStyle}">
+                    <VerticalStackLayout Spacing="15">
 
+                        <HorizontalStackLayout Spacing="10"
+                               VerticalOptions="Center">
+                            <Label Text="📶"
+                   FontSize="25"
+                   VerticalOptions="Center"/>
+
+                            <Label Text="Configurar WiFi"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource DarkTextColor}"
+                   VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <Label Text="Configura la red WiFi de respaldo. Si la conexión Ethernet falla, la tarjeta podrá conectarse automáticamente a esta red."
+               FontSize="14"
+               TextColor="{StaticResource LightTextColor}"/>
+
+                        <Button Text="Abrir Configuración WiFi"
+                Clicked="BtnWiFi_Clicked"
+                HorizontalOptions="FillAndExpand"/>
+
+                    </VerticalStackLayout>
+                </Frame>
                 <!-- CARD EQUIPO -->
                 <Frame Style="{StaticResource CardFrameStyle}">
                     <VerticalStackLayout Spacing="15">
@@ -100,6 +126,8 @@
                                    TextColor="{StaticResource DarkTextColor}"
                                    VerticalOptions="Center"/>
                         </HorizontalStackLayout>
+                        
+                        
 
                         <Label Text="Ajusta los parámetros específicos de los tiempos de retardo para caja fuerte."
                                FontSize="14"
@@ -108,6 +136,7 @@
                         <Button Text="Abrir Configuración del Equipo"
                                 Clicked="BtnEquipo_Clicked"
                                 HorizontalOptions="FillAndExpand"/>
+
                     </VerticalStackLayout>
                 </Frame>
 
