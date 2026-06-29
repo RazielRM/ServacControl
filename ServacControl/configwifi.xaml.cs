@@ -8,7 +8,7 @@ public class ConfigWiFiModel
 {
     public string SSID { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
-    public bool Activo { get; set; }
+    public bool Activo { get; set; } = true;
     public bool PasswordConfigurado { get; set; }
 }
 
@@ -16,6 +16,8 @@ public partial class ConfigWiFi : ContentPage
 {
     // IP del ESP32 en modo configuración/AP
     PeticionHTTP peticion = new PeticionHTTP("http://192.168.1.241");
+
+    public bool Activo { get; private set; }
 
     public ConfigWiFi()
     {
@@ -37,7 +39,7 @@ public partial class ConfigWiFi : ContentPage
                 if (datos != null)
                 {
                     entrySSID.Text = datos.SSID;
-                    switchWiFiActivo.IsToggled = datos.Activo;
+                    Activo = datos.Activo;
 
                     if (datos.PasswordConfigurado)
                     {
@@ -73,7 +75,7 @@ public partial class ConfigWiFi : ContentPage
         {
             SSID = entrySSID.Text.Trim(),
             Password = entryPassword.Text?.Trim() ?? string.Empty,
-            Activo = switchWiFiActivo.IsToggled
+            Activo = true,
         };
 
         string jsonEnvio = JsonConvert.SerializeObject(configWiFi);
@@ -109,7 +111,7 @@ public partial class ConfigWiFi : ContentPage
             return false;
         }
 
-        if (switchWiFiActivo.IsToggled && string.IsNullOrWhiteSpace(entryPassword.Text))
+        if (string.IsNullOrWhiteSpace(entryPassword.Text))
         {
             DisplayAlert("⚠️ Campo requerido", "Ingresa la contraseña de la red WiFi.", "OK");
             return false;

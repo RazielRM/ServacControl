@@ -76,7 +76,7 @@ public partial class VitrinaConfig : ContentPage
 
     private async void BtnGuardarEquipo_Clicked(object sender, EventArgs e)
     {
-        if (!ValidarCampos()) return;
+        
 
         // Conversión segura de tiempos
         int.TryParse(entryTR.Text, out int tr);
@@ -131,15 +131,5 @@ public partial class VitrinaConfig : ContentPage
         }
     }
 
-    private bool ValidarCampos()
-    {
-        // Verifica que ningún campo esté vacío
-        if (string.IsNullOrWhiteSpace(entryCM.Text) || string.IsNullOrWhiteSpace(entryTR.Text) ||
-            string.IsNullOrWhiteSpace(entryTiempoApertura.Text) || string.IsNullOrWhiteSpace(entryZH.Text))
-        {
-            DisplayAlert("⚠️ Incompleto", "Por favor llena los campos principales.", "OK");
-            return false;
-        }
-        return true;
-    }
+    
 }

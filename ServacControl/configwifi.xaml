@@ -96,7 +96,7 @@
                                FontSize="12"
                                TextColor="{StaticResource LightTextColor}"/>
 
-                        <Grid ColumnDefinitions="*,Auto"
+                        <!--<Grid ColumnDefinitions="*,Auto"
                               Padding="0,10,0,0">
 
                             <VerticalStackLayout Grid.Column="0"
@@ -114,7 +114,7 @@
                             <Switch x:Name="switchWiFiActivo"
                                     Grid.Column="1"
                                     VerticalOptions="Center"/>
-                        </Grid>
+                        </Grid>-->
 
                     </VerticalStackLayout>
                 </Frame>
